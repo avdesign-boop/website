@@ -1,0 +1,525 @@
+/* Existing animated event sections */
+
+.tk-updated-scene {
+    position: relative !important;
+}
+
+.tk-old-event-text {
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+.tk-scene-details {
+    position: absolute;
+    top: 25%;
+    left: 8%;
+    width: 84%;
+    z-index: 35;
+    text-align: center;
+    font-family: Georgia,serif;
+    color: #873126;
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity .8s ease,transform .8s ease;
+}
+
+.tk-scene-visible .tk-scene-details {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.tk-scene-details h2 {
+    font-family: "Great Vibes",Georgia,serif;
+    font-size: clamp(38px,10vw,60px);
+    font-weight: 400;
+    line-height: 1.1;
+    margin: 0 0 8px;
+}
+
+.tk-scene-subtitle {
+    font-size: clamp(11px,3.1vw,16px);
+    line-height: 1.4;
+    margin: 0 0 18px;
+}
+
+.tk-scene-weekday {
+    font-size: 14px;
+    margin: 0 0 4px;
+    letter-spacing: 1px;
+}
+
+.tk-scene-date {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    color: inherit !important;
+    text-decoration: none !important;
+    cursor: pointer;
+    padding: 2px 8px;
+}
+
+.tk-scene-date strong {
+    font-weight: 400;
+    font-size: clamp(38px,12vw,58px);
+    line-height: 1;
+    border-left: 1px solid currentColor;
+    border-right: 1px solid currentColor;
+    padding: 0 13px;
+}
+
+.tk-scene-date span {
+    font-size: 16px;
+}
+
+.tk-scene-date:hover,
+.tk-scene-date:focus-visible {
+    outline: 1px solid currentColor;
+    border-radius: 4px;
+}
+
+.tk-scene-time,
+.tk-scene-venue {
+    font-size: clamp(12px,3.5vw,17px);
+    margin: 8px 0 0;
+    line-height: 1.35;
+}
+
+.tk-theme-night {
+    color: #fff0c7;
+}
+
+.tk-theme-royal {
+    color: #f1d697;
+}
+
+.tk-theme-royal h2 {
+    color: #fff9ec;
+}
+
+.tk-theme-gold {
+    color: #95531c;
+}
+
+.tk-theme-green {
+    color: #355f37;
+}
+
+.tk-theme-pink {
+    color: #922c55;
+}
+
+.tk-theme-peach {
+    color: #a52c38;
+}
+
+[data-tk-event="haldi"] .tk-scene-details {
+    top: 9%;
+}
+
+[data-tk-event="sagai"] .tk-scene-details {
+    top: 25%;
+}
+
+[data-tk-event="baraat"] .tk-scene-details {
+    top: 23%;
+}
+
+[data-tk-event="reception"] .tk-scene-details {
+    top: 23%;
+}
+
+/* Three new animated scenes */
+
+.tk-new-event-scene {
+    position: relative;
+    width: 100%;
+    height: 100dvh;
+    min-height: 560px;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.tk-new-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+.tk-new-tint {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+.tk-new-gold .tk-new-tint {
+    background: linear-gradient(
+        #fff0b94d,
+        #ffe8a226
+    );
+}
+
+.tk-new-green .tk-new-tint {
+    background: linear-gradient(
+        #e4f1cfa8,
+        #a5c78330
+    );
+}
+
+.tk-new-pink .tk-new-tint {
+    background: linear-gradient(
+        #ffdfeb99,
+        #ffd0e126
+    );
+}
+
+.tk-new-top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 4;
+    transform: translateY(-30px);
+    opacity: 0;
+    transition: all 1s ease;
+}
+
+.tk-new-left,
+.tk-new-right {
+    position: absolute;
+    bottom: 0;
+    width: 38%;
+    z-index: 5;
+    opacity: 0;
+    transition: all 1s ease;
+}
+
+.tk-new-left {
+    left: -12%;
+    transform: translateX(-30px);
+}
+
+.tk-new-right {
+    right: -12%;
+    transform: translateX(30px);
+}
+
+.tk-new-art {
+    position: absolute;
+    bottom: 0;
+    left: 10%;
+    width: 80%;
+    height: 43%;
+    object-fit: contain;
+    object-position: bottom;
+    z-index: 3;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 1.1s ease;
+}
+
+.tk-new-event-scene.tk-scene-visible
+.tk-new-top,
+.tk-new-event-scene.tk-scene-visible
+.tk-new-left,
+.tk-new-event-scene.tk-scene-visible
+.tk-new-right,
+.tk-new-event-scene.tk-scene-visible
+.tk-new-art {
+    opacity: 1;
+    transform: translate(0,0);
+}
+
+.tk-new-event-scene .tk-scene-details {
+    top: 23%;
+}
+
+@media (max-height:600px) {
+    .tk-scene-details h2 {
+        font-size: 34px;
+    }
+
+    .tk-scene-subtitle {
+        margin-bottom: 10px;
+    }
+}
+/* TK-FINAL-ART-START */
+
+/* Original couple photograph: portrait crop */
+
+img[alt="couple"][src*="couple-final.jpg"] {
+    display: block !important;
+    width: 65vw !important;
+    max-width: 300px !important;
+    height: 54svh !important;
+    max-height: 480px !important;
+    object-fit: cover !important;
+    object-position: 50% 47% !important;
+
+    clip-path: polygon(
+        0% 5%, 6% 4%, 12% 2%,
+        18% 3%, 24% 1%, 30% 2%,
+        38% 0%, 45% 2%, 52% 1%,
+        60% 3%, 68% 1%, 76% 3%,
+        83% 2%, 91% 4%, 100% 5%,
+        100% 94%, 94% 96%, 87% 95%,
+        80% 98%, 73% 97%, 65% 100%,
+        58% 98%, 51% 99%, 43% 96%,
+        35% 98%, 28% 95%, 21% 97%,
+        14% 94%, 7% 95%, 0% 91%
+    );
+}
+
+/* Preserve original photograph animation */
+
+img[alt="couple"][src*="couple-final.jpg"]
+{
+    flex-shrink: 0;
+}
+
+/* Love story section spacing */
+
+#root > div > div:has(
+    > div > img[src*="couple-final.jpg"]
+) {
+    position: relative !important;
+    min-height: 100svh;
+    height: auto !important;
+    padding-bottom: 22px;
+}
+
+div:has(> img[src*="couple-final.jpg"]) {
+    padding-top: 4vh !important;
+}
+
+div:has(> img[src*="couple-final.jpg"])
++ div {
+    position: relative;
+    margin-top: 3vh !important;
+    padding-left: 18px;
+    padding-right: 18px;
+}
+
+/* Ceremony artwork */
+
+.tk-new-event-scene {
+    height: 100svh;
+    min-height: 560px;
+}
+
+.tk-new-event-scene .tk-new-art {
+    left: 4% !important;
+    width: 92% !important;
+    height: 48% !important;
+    bottom: 2% !important;
+    object-fit: contain !important;
+    object-position: center bottom !important;
+    z-index: 6 !important;
+}
+
+/* Biyahaat */
+
+[data-tk-event="biyahaat"] .tk-new-tint {
+    background: linear-gradient(
+        #fff2df99,
+        #ffe5bf66
+    );
+}
+
+[data-tk-event="biyahaat"] .tk-new-art {
+    height: 47% !important;
+    width: 96% !important;
+    left: 2% !important;
+}
+
+/* Mehandi */
+
+[data-tk-event="mehandi"] .tk-new-tint {
+    background: linear-gradient(
+        #e8f3d999,
+        #d5e5bd66
+    );
+}
+
+[data-tk-event="mehandi"] .tk-new-art {
+    height: 49% !important;
+    width: 88% !important;
+    left: 6% !important;
+}
+
+/* Carnival / Bhaath */
+
+[data-tk-event="carnival"] .tk-new-tint {
+    background: linear-gradient(
+        #ffe5d699,
+        #ffdab966
+    );
+}
+
+[data-tk-event="carnival"] .tk-new-art {
+    height: 46% !important;
+}
+
+/* Elegant wedding typography */
+
+.tk-scene-details h2 {
+    font-family:
+        "Great Vibes",
+        "Brush Script MT",
+        cursive !important;
+    font-size: clamp(38px, 11vw, 58px);
+    font-weight: 400;
+}
+
+.tk-new-event-scene .tk-scene-details {
+    top: 19% !important;
+}
+
+/* Remove identified original event text layers */
+
+[data-tk-event="sagai"] img[src*="page5-text"],
+[data-tk-event="haldi"] img[src*="page4-text"],
+[data-tk-event="baraat"] img[src*="page6-text"],
+[data-tk-event="reception"] img[src*="page7-text"] {
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+/* Keep Google Calendar dates clickable */
+
+.tk-scene-details {
+    z-index: 50 !important;
+}
+
+.tk-scene-date {
+    position: relative;
+    z-index: 51;
+    pointer-events: auto !important;
+}
+
+/* TK-FINAL-ART-END */
+
+/* TK-EVENT-CORRECTION-START */
+
+/* Hide old event details without changing artwork */
+
+.tk-updated-scene .tk-old-html-text,
+.tk-updated-scene .tk-old-event-text {
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+/* Remove the redundant static itinerary */
+
+.tk-static-itinerary-hidden {
+    display: none !important;
+}
+
+/* Only Haldi couple artwork */
+
+[data-tk-event="haldi"] img.tk-haldi-couple {
+    object-fit: contain !important;
+    object-position: center bottom !important;
+    max-width: 100% !important;
+}
+
+/* New details remain visible and clickable */
+
+.tk-updated-scene .tk-scene-details {
+    z-index: 50 !important;
+    pointer-events: none;
+}
+
+.tk-updated-scene .tk-scene-date {
+    pointer-events: auto !important;
+    cursor: pointer;
+}
+
+[data-tk-event="haldi"] .tk-scene-details {
+    top: 9% !important;
+}
+
+[data-tk-event="sagai"] .tk-scene-details {
+    top: 19% !important;
+}
+
+[data-tk-event="baraat"] .tk-scene-details {
+    top: 23% !important;
+}
+
+[data-tk-event="reception"] .tk-scene-details {
+    top: 23% !important;
+}
+
+/* TK-EVENT-CORRECTION-END */
+
+/* TK-ANIMATED-TEXT-FIX-START */
+
+/* Hide original animated HTML text.
+   Do not hide artwork descendants. */
+
+.tk-updated-scene .tk-legacy-animated-text {
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+    -webkit-text-stroke-color: transparent !important;
+    text-shadow: none !important;
+    text-decoration-color: transparent !important;
+}
+
+/* Hide old event text images. */
+
+.tk-updated-scene .tk-legacy-animated-image {
+    display: none !important;
+}
+
+/* Preserve the new event details. */
+
+.tk-updated-scene .tk-scene-details,
+.tk-updated-scene .tk-scene-details * {
+    -webkit-text-fill-color: currentColor !important;
+    visibility: visible !important;
+}
+
+.tk-updated-scene .tk-scene-details {
+    z-index: 100 !important;
+}
+
+.tk-updated-scene .tk-scene-date {
+    pointer-events: auto !important;
+}
+
+/* TK-ANIMATED-TEXT-FIX-END */
+
+
+/* TK BASE64 DATE FIX START */
+
+/* Hide original embedded event text images */
+.tk-updated-scene img[src^="data:image/"]:not(.tk-scene-details img) {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+/* Hide previously identified legacy text */
+.tk-updated-scene .tk-old-event-text,
+.tk-updated-scene .tk-old-html-text,
+.tk-updated-scene .tk-legacy-animated-image,
+.tk-updated-scene .tk-legacy-animated-text {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+}
+
+/* Keep new event details visible */
+.tk-updated-scene .tk-scene-details {
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* TK BASE64 DATE FIX END */

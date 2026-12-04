@@ -1,0 +1,208 @@
+/* TK Wedding Calendar */
+
+#tk-calendar-ui {
+    font-family: Georgia, serif;
+    color: #302c24;
+}
+
+#tk-calendar-ui [hidden] {
+    display: none !important;
+}
+
+.tk-scene-date[data-tk-calendar="ready"] {
+    cursor: pointer !important;
+    pointer-events: auto !important;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+.tk-scene-date[data-tk-calendar="ready"]:focus-visible {
+    outline: 1px solid currentColor;
+    outline-offset: 5px;
+    border-radius: 6px;
+}
+
+.tk-cal-hint {
+    display: block;
+    font-size: 10px;
+    font-style: italic;
+    line-height: 1.3;
+    margin: 4px auto 5px;
+    opacity: .85;
+    color: inherit;
+}
+
+.tk-cal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.12);
+    z-index: 2147483000;
+}
+
+.tk-cal-menu {
+    position: fixed;
+    width: min(245px, calc(100vw - 24px));
+    padding: 5px 8px;
+    background: #fffdf3;
+    border: 1px solid #d5c9ab;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px #0003;
+    z-index: 2147483002;
+    animation: tkCalFade .2s ease both;
+}
+
+.tk-cal-menu button {
+    display: block;
+    width: 100%;
+    border: 0;
+    background: transparent;
+    color: #41382c;
+    font: inherit;
+    font-size: 14px;
+    padding: 14px 4px;
+    cursor: pointer;
+}
+
+.tk-cal-menu button + button {
+    border-top: 1px solid #e8e1d2;
+}
+
+.tk-cal-sheet {
+    position: fixed;
+    left: 50%;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    width: min(440px, calc(100vw - 24px));
+    max-height: 85dvh;
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: 10px 18px 20px;
+    background: #fff;
+    color: #242424;
+    border-radius: 24px 24px 14px 14px;
+    box-shadow: 0 -8px 40px #0003;
+    z-index: 2147483003;
+    font-family: Arial, sans-serif;
+    animation: tkCalSlide .3s ease both;
+}
+
+.tk-cal-handle {
+    width: 42px;
+    height: 4px;
+    background: #ccc;
+    border-radius: 8px;
+    margin: 3px auto 14px;
+}
+
+.tk-cal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 15px;
+}
+
+.tk-cal-cancel {
+    border: 0;
+    background: transparent;
+    color: #555;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.tk-cal-save {
+    border: 0;
+    border-radius: 30px;
+    background: #0879df;
+    color: #fff;
+    padding: 10px 22px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.tk-cal-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.tk-cal-event-title {
+    font-size: 17px;
+}
+
+.tk-cal-dot {
+    flex-shrink: 0;
+    width: 12px;
+    height: 12px;
+    border-radius: 4px;
+    background: #b52f58;
+}
+
+.tk-cal-status {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #777;
+    margin: 14px 0 0;
+}
+
+@keyframes tkCalFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes tkCalSlide {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 100%);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tk-cal-menu,
+    .tk-cal-sheet {
+        animation: none;
+    }
+}
+
+/* TK-OAUTH-STYLING-START */
+
+.tk-cal-save:disabled {
+    cursor: default;
+    opacity: .75;
+}
+
+.tk-cal-save.tk-cal-saved {
+    background: #188038 !important;
+    color: #fff !important;
+    opacity: 1 !important;
+}
+
+.tk-cal-success {
+    color: #188038 !important;
+    font-weight: 600;
+}
+
+.tk-cal-error {
+    color: #b3261e !important;
+}
+
+.tk-cal-fallback {
+    display: inline-block;
+    margin-top: 10px;
+    color: #0879df;
+    text-decoration: underline;
+    font-size: 13px;
+}
+
+/* TK-OAUTH-STYLING-END */

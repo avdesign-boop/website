@@ -1,0 +1,75 @@
+/* Tanisha & Krish - Wedding Maps */
+
+.tk-scene-details .tk-map-link {
+
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    width: fit-content;
+    max-width: 100%;
+
+    margin: 9px auto 4px;
+    padding: 8px 15px;
+
+    border: 1px solid currentColor;
+    border-radius: 30px;
+
+    color: inherit !important;
+    background: transparent;
+
+    font-family: inherit;
+    font-size: clamp(11px, 2.7vw, 13px);
+    font-weight: 500;
+    letter-spacing: .35px;
+    line-height: 1.3;
+
+    text-decoration: none !important;
+    white-space: nowrap;
+
+    position: relative;
+    z-index: 10;
+
+    pointer-events: auto !important;
+    cursor: pointer;
+
+    -webkit-tap-highlight-color: transparent;
+
+    transition:
+        background .25s ease,
+        transform .25s ease,
+        box-shadow .25s ease;
+}
+
+.tk-map-link svg {
+    flex-shrink: 0;
+}
+
+.tk-scene-details .tk-map-link:hover {
+    background: rgba(128,128,128,.12);
+    transform: translateY(-2px);
+    box-shadow: 0 3px 12px rgba(0,0,0,.08);
+}
+
+.tk-scene-details .tk-map-link:active {
+    transform: scale(.97);
+}
+
+.tk-scene-details .tk-map-link:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+}
+
+@media (max-width: 480px) {
+    .tk-scene-details .tk-map-link {
+        margin-top: 7px;
+        padding: 7px 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tk-map-link {
+        transition: none !important;
+    }
+}
