@@ -1,0 +1,73 @@
+/* FINAL CLIENT UPDATES */
+
+img[src*="page2-text1"],
+img[src*="punjabi"],
+img[src*="prayer"] {
+    display: none !important;
+    visibility: hidden !important;
+}
+
+/* Family firm details */
+
+.tk-pooja-firm {
+    display: block !important;
+    position: relative !important;
+    margin: 8px auto 3px !important;
+    padding: 3px 0 !important;
+    text-align: center !important;
+    font-family: inherit !important;
+    font-size: inherit !important;
+    line-height: 1.4 !important;
+    color: inherit !important;
+}
+
+/* Hide previous duplicate music button */
+
+#tk-music-toggle {
+    display: none !important;
+}
+
+/* Floating music control */
+
+#tk-client-music {
+    position: fixed !important;
+    top: 18px !important;
+    right: 18px !important;
+    bottom: auto !important;
+    left: auto !important;
+
+    width: 42px !important;
+    height: 42px !important;
+
+    border: 1px solid #c8a76b !important;
+    border-radius: 50% !important;
+
+    background: #fff6e5 !important;
+    color: #8b2038 !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    font-size: 18px !important;
+    line-height: 1 !important;
+
+    cursor: pointer !important;
+    z-index: 2147483647 !important;
+
+    box-shadow: 0 3px 12px #0003 !important;
+    -webkit-tap-highlight-color: transparent;
+}
+/* Reception platform behind couple */
+
+img[src*="page7-center-"],
+img[src*="page7-belowcenter-"],
+img[src*="page7-leftabove-"],
+img[src*="page7-rightabove-"] {
+    z-index: 2 !important;
+}
+
+img[src*="page7-couple-ODFQ7wsE"] {
+    z-index: 90 !important;
+}
+

@@ -1,0 +1,122 @@
+/* Remove old Punjabi text */
+img[src*="page2-text1-CqLpmd5s"] {
+    display: none !important;
+}
+
+/* Pre-wedding gallery */
+#tk-prewedding {
+    position: relative;
+    background: linear-gradient(160deg,#f5efdd,#e5d9b9);
+    color: #64502e;
+    text-align: center;
+    padding: 45px 0 32px;
+    overflow: hidden;
+    font-family: Georgia,serif;
+    width: 100%;
+    box-sizing: border-box;
+}
+.tk-gallery-label {
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+}
+#tk-prewedding h2 {
+    font-size: clamp(23px,6vw,32px);
+    font-weight: normal;
+    margin: 0 0 10px;
+}
+.tk-gallery-subtitle {
+    font-size: 14px;
+    font-style: italic;
+    margin-bottom: 24px;
+}
+.tk-gallery-track {
+    display: flex;
+    gap: 12px;
+    padding: 8px 14% 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+}
+.tk-gallery-track::-webkit-scrollbar {
+    display: none;
+}
+.tk-gallery-slide {
+    flex: 0 0 100%;
+    min-width: 0;
+    scroll-snap-align: center;
+    aspect-ratio: 3 / 4;
+    border-radius: 13px;
+    overflow: hidden;
+    box-shadow: 0 5px 16px #59462725;
+}
+.tk-gallery-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.tk-gallery-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 12px;
+}
+.tk-gallery-arrow {
+    width: 36px;
+    height: 36px;
+    border: 1px solid #ad9567;
+    border-radius: 50%;
+    background: #fff9e9;
+    color: #64502e;
+    font-size: 22px;
+    cursor: pointer;
+}
+.tk-gallery-dots {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+.tk-gallery-dot {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #c9b997;
+    cursor: pointer;
+}
+.tk-gallery-dot.active {
+    background: #927342;
+    transform: scale(1.3);
+}
+#tk-music-toggle {
+    position: fixed;
+    right: 18px;
+    bottom: 22px;
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    background: #861d3b;
+    border: 1px solid #e9c98c;
+    color: #fff;
+    font-size: 18px;
+    z-index: 9999;
+    cursor: pointer;
+    box-shadow: 0 3px 15px #0003;
+}
+#tk-final-credit {
+    background: #f4edda;
+    color: #821c39;
+    text-align: center;
+    padding: 22px 12px;
+    font-family: Georgia,serif;
+    font-size: 12px;
+    letter-spacing: .6px;
+}
+#tk-final-credit a {
+    color: inherit;
+    text-decoration: none;
+}

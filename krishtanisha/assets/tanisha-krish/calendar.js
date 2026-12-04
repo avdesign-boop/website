@@ -8,41 +8,41 @@
         biyahaat: {
             name: "Biyahaat",
             day: 10,
-            start: "110000",
+            start: "110100",
             end: "130000",
-            time: "11:00 AM - 1:00 PM",
+            time: "11:01 AM onwards",
             venue: "Shikhara One, Attapur"
         },
         mehandi: {
             name: "Mehandi",
             day: 12,
-            start: "110000",
+            start: "110100",
             end: "180000",
-            time: "11:00 AM - 6:00 PM",
+            time: "11:01 AM onwards",
             venue: "Ginger Hyderabad, Airport Road"
         },
         carnival: {
             name: "Carnival / Bhaath",
             day: 13,
-            start: "100000",
+            start: "100100",
             end: "140000",
-            time: "10:00 AM - 2:00 PM",
+            time: "10:01 AM onwards",
             venue: "Surya Lawns"
         },
         sagai: {
             name: "Sagai",
             day: 13,
-            start: "200000",
+            start: "200100",
             end: "210000",
-            time: "8:00 PM onwards",
+            time: "8:01 PM onwards",
             venue: "Classic Convention Three"
         },
         haldi: {
             name: "Haldi",
             day: 14,
-            start: "100000",
+            start: "100100",
             end: "110000",
-            time: "10:00 AM onwards",
+            time: "10:01 AM onwards",
             venue: "Ginger Hyderabad, Airport Road"
         },
         baraat: {
@@ -54,11 +54,11 @@
             venue: "Ginger Hyderabad, Airport Road"
         },
         reception: {
-            name: "Reception",
+            name: "Wedding & Reception",
             day: 14,
-            start: "200000",
+            start: "200100",
             end: "210000",
-            time: "8:00 PM onwards",
+            time: "8:01 PM onwards",
             venue: "Citadel Hotels & Conventions By Vinnca"
         }
     };

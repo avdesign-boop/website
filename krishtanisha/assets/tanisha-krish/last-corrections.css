@@ -1,0 +1,86 @@
+/* TK FINAL CORRECTIONS */
+
+img[src*="page2-text1-"] {
+    display: none !important;
+}
+
+#tk-prewedding {
+    position: relative !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+    background: #e9dfc5 !important;
+    color: #64502e !important;
+    padding: 35px 0 28px !important;
+}
+
+#tk-prewedding .tk-gallery-track {
+    display: flex !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    gap: 12px;
+    padding-inline: 12%;
+}
+
+#tk-prewedding .tk-gallery-track::-webkit-scrollbar {
+    display: none;
+}
+
+#tk-prewedding .tk-gallery-track > * {
+    flex: 0 0 76% !important;
+    scroll-snap-align: center;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+#tk-prewedding .tk-gallery-track img {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 4 / 5;
+    object-fit: cover !important;
+    border-radius: 12px;
+    display: block;
+}
+
+#tk-music-toggle {
+    position: fixed !important;
+    right: 18px !important;
+    bottom: 24px !important;
+    top: auto !important;
+    left: auto !important;
+    width: 44px !important;
+    height: 44px !important;
+    border-radius: 50% !important;
+    border: 1px solid #d9bd83 !important;
+    background: #fff5e3 !important;
+    color: #8b2038 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 19px !important;
+    cursor: pointer !important;
+    z-index: 2147483647 !important;
+    box-shadow: 0 3px 12px #0002;
+}
+
+.tk-baraat-couple {
+    object-fit: contain !important;
+}
+
+#tk-final-credit {
+    position: relative !important;
+    padding: 18px 10px !important;
+    background: #f5ecda !important;
+    color: #76563a !important;
+    text-align: center !important;
+    font-size: 12px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+#tk-final-credit a {
+    color: inherit !important;
+    text-decoration: none !important;
+}

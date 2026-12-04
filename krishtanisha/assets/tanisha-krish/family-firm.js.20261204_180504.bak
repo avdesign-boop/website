@@ -1,0 +1,50 @@
+(function () {
+    function updateFirm() {
+        const elements = document.querySelectorAll(
+            "#root p, #root div, #root span"
+        );
+
+        for (const el of elements) {
+            if (el.children.length > 0) continue;
+
+            const value = el.textContent.trim();
+
+            if (!/^Malawat\s+Pariv[ae]r$/i.test(value)) {
+                continue;
+            }
+
+            if (document.getElementById("tk-final-firm")) {
+                return;
+            }
+
+            const firm = document.createElement("div");
+            firm.id = "tk-final-firm";
+            firm.textContent = "Firm: Pooja Saares Coture";
+
+            firm.style.cssText = `
+                display: block;
+                margin-top: 6px;
+                text-align: center;
+                font-family: inherit;
+                font-size: inherit;
+                color: inherit;
+                line-height: 1.5;
+            `;
+
+            el.insertAdjacentElement("afterend", firm);
+
+            console.log("TK: Family firm added.");
+            return;
+        }
+    }
+
+    const observer = new MutationObserver(updateFirm);
+
+    observer.observe(document.body, {
+        childList: true,
+        subtree: true,
+        characterData: true
+    });
+
+    updateFirm();
+})();
