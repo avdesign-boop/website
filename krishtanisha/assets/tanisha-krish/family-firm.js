@@ -1,134 +1,120 @@
 (function () {
+    function updateFirm() {
+        if (document.getElementById("tk-firm-section")) return;
 
-    const firmText = "Firm: Pooja Saares Coture";
-
-    function fixFamily() {
-
-        const elements = Array.from(
-            document.querySelectorAll(
-                "body div, body p, body span, body section"
-            )
+        const walker = document.createTreeWalker(
+            document.body,
+            NodeFilter.SHOW_TEXT
         );
 
-        const candidates = elements.filter(el => {
+        let node;
 
-            const text = el.textContent
-                .replace(/\s+/g, " ")
-                .trim();
+        while (node = walker.nextNode()) {
+            const parent = node.parentElement;
 
-            return text.includes("Agarwal Family") &&
-                   /Malawat/i.test(text) &&
-                   !text.includes("Best Wishes") &&
-                   el.getBoundingClientRect().height > 0;
-        });
-
-        candidates.sort(
-            (a, b) => a.textContent.length - b.textContent.length
-        );
-
-        const card = candidates[0];
-
-        if (!card) return;
-
-        if (card.textContent.includes(firmText)) return;
-
-        const existing = document.getElementById("tk-final-firm");
-
-        if (existing) existing.remove();
-
-        const firm = document.createElement("div");
-
-        firm.id = "tk-final-firm";
-        firm.textContent = firmText;
-
-        firm.style.cssText = `
-            display: block !important;
-            visibility: visible !important;
-            opacity: 1 !important;
-            position: relative !important;
-            width: 100% !important;
-            margin: 6px auto 0 !important;
-            padding: 0 !important;
-            text-align: center !important;
-            font-family: inherit !important;
-            font-size: inherit !important;
-            color: inherit !important;
-            line-height: 1.5 !important;
-            z-index: 10 !important;
-        `;
-
-        card.appendChild(firm);
-
-        console.log("TK: FAMILY FIRM VISIBLE");
-    }
-
-    function fixReception() {
-
-        const couple = document.querySelector(
-            'img[src*="page7-couple-ODFQ7wsE"]'
-        );
-
-        if (!couple) return;
-
-        couple.style.setProperty(
-            "z-index", "30", "important"
-        );
-
-        const position = getComputedStyle(couple).position;
-
-        if (position === "static") {
-            couple.style.setProperty(
-                "position", "relative", "important"
-            );
-        }
-
-        document.querySelectorAll(
-            'img[src*="page7-leftabove"],' +
-            'img[src*="page7-rightabove"],' +
-            'img[src*="page7-grass"]'
-        ).forEach(img => {
-
-            img.style.setProperty(
-                "z-index", "5", "important"
-            );
-
-            if (getComputedStyle(img).position === "static") {
-                img.style.setProperty(
-                    "position", "relative", "important"
-                );
+            if (!parent || parent.closest("script,style,noscript")) {
+                continue;
             }
-        });
 
-        if (!couple.dataset.tkLayerFixed) {
+            if (!/Malawat\s+Pariv[ae]r/i.test(node.nodeValue)) {
+                continue;
+            }
 
-            couple.dataset.tkLayerFixed = "true";
+            if (!parent.getClientRects().length) continue;
 
-            console.log("TK: RECEPTION LAYERS UPDATED");
+            document.querySelectorAll(
+                "#tk-final-firm, .tk-pooja-firm"
+            ).forEach(el => el.remove());
+
+            const firm = document.createElement("div");
+            firm.id = "tk-firm-section";
+
+            firm.style.cssText = `
+                display:block;
+                width:100%;
+                text-align:center;
+                font-family:inherit;
+                font-size:inherit;
+                color:inherit;
+                line-height:1.7;
+                box-sizing:border-box;
+            `;
+
+            firm.innerHTML = `
+                <div style="
+                    margin:10px auto 8px;
+                    width:75%;
+                    border-top:1px solid rgba(100,85,45,.25);
+                "></div>
+
+                <div style="
+                    font-size:.85em;
+                    letter-spacing:1.5px;
+                    color:#9c793c;
+                    margin-bottom:6px;
+                ">FIRM</div>
+
+                <div>Jawaharlal Ramratanlal Agarwal</div>
+                <div>Malawat Parivar</div>
+
+                <div style="margin-top:5px;">
+                    Pooja Sarees Couture, Banjara Hills
+                </div>
+
+                <div style="margin-top:5px;">
+                    Madhuram Ventures, Banjara Hills
+                </div>
+
+                <div style="
+                    margin:10px auto 0;
+                    width:75%;
+                    border-top:1px solid rgba(100,85,45,.25);
+                "></div>
+            `;
+
+            const oldBlock = parent.closest("p") || parent;
+
+            if (
+                /Jawaharlal/i.test(oldBlock.textContent) &&
+                !/Kashish|Grandparents|Best Wishes/i.test(
+                    oldBlock.textContent
+                )
+            ) {
+                oldBlock.replaceWith(firm);
+            } else {
+                const previous = oldBlock.previousElementSibling;
+
+                if (
+                    previous &&
+                    /Jawaharlal/i.test(previous.textContent) &&
+                    previous.textContent.trim().length < 100
+                ) {
+                    previous.remove();
+                }
+
+                oldBlock.replaceWith(firm);
+            }
+
+            console.log("TK: All three firms updated.");
+            return;
         }
-    }
-
-    function applyFixes() {
-        fixFamily();
-        fixReception();
     }
 
     function start() {
+        updateFirm();
 
-        console.log("TK: FINAL FAMILY AND RECEPTION FIX LOADED");
+        const observer = new MutationObserver(updateFirm);
 
-        applyFixes();
-
-        setInterval(applyFixes, 800);
+        observer.observe(document.body, {
+            childList:true,
+            subtree:true,
+            characterData:true
+        });
     }
 
     if (document.readyState === "loading") {
-
-        document.addEventListener(
-            "DOMContentLoaded", start
-        );
-
+        document.addEventListener("DOMContentLoaded", start);
     } else {
         start();
     }
-
 })();
