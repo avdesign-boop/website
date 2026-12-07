@@ -11,7 +11,7 @@
             start: "110100",
             end: "130000",
             time: "11:01 AM onwards",
-            venue: "Shikhara One, Attapur"
+            venue: "Satayanarayan Kuteer, Domalguda, Himayatnagar, Hyderabad"
         },
         mehandi: {
             name: "Mehandi",
@@ -19,7 +19,7 @@
             start: "110100",
             end: "180000",
             time: "11:01 AM onwards",
-            venue: "Ginger Hyderabad, Airport Road"
+            venue: "Satayanarayan Kuteer, Domalguda, Himayatnagar, Hyderabad"
         },
         carnival: {
             name: "Carnival / Bhaath",

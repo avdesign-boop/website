@@ -9,13 +9,13 @@
 
     const locations = {
         biyahaat: {
-            venue: "Shikhara One, Attapur",
-            url: "https://maps.app.goo.gl/F29cEGkfMZBe9bqP6?g_st=ac"
+            venue: "Satayanarayan Kuteer, Domalguda, Himayatnagar, Hyderabad",
+            url: "https://www.google.com/maps/place/Satayanarayan+Kuteer/@17.4080164,78.4867715,17z/data=!3m1!4b1!4m6!3m5!1s0x3bcb990015e38ce7:0xa13147aae1c7f4ce!8m2!3d17.4080164!4d78.4867715!16s%2Fg%2F11w1n2wgtd?entry=ttu"
         },
 
         mehandi: {
-            venue: "Ginger Hyderabad, Airport Road",
-            url: ginger
+            venue: "Satayanarayan Kuteer, Domalguda, Himayatnagar, Hyderabad",
+            url: "https://www.google.com/maps/place/Satayanarayan+Kuteer/@17.4080164,78.4867715,17z/data=!3m1!4b1!4m6!3m5!1s0x3bcb990015e38ce7:0xa13147aae1c7f4ce!8m2!3d17.4080164!4d78.4867715!16s%2Fg%2F11w1n2wgtd?entry=ttu"
         },
 
         carnival: {
