@@ -6,7 +6,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="../fonts.googleapis.com/css2/e59b116839fd6a11.css" rel="stylesheet">
     <title>Tanisha-weds-Krish</title>
-    <script type="module" src="assets/index-BeVHbAmb.js?v=20261204_173006"></script>
+    <script type="module" src="assets/index-BeVHbAmb.js?v=20261206_184444"></script>
     <link rel="stylesheet" href="assets/index-CC2Wp2DK.css?v=20261203235659">
   <link rel="preload" href="assets/song-CHzLWnJm.mp3">
 <link rel="preload" href="assets/page1-bg-mGdBZmMQ.jpeg">
@@ -112,8 +112,8 @@
 <link rel="preload" href="assets/page14-topleft-CW896Re1.png">
 <link rel="preload" href="assets/page14-boat-BwB2ziIa.png">
 <link rel="preload" href="assets/page14-toptext-BBRj_EH7.png"><!-- TK-SEVEN-EVENTS-START -->
-<link rel="stylesheet" href="./assets/tanisha-krish/seven-events.css?v=20261204_013707">
-<script defer src="./assets/tanisha-krish/seven-events.js?v=20261204164618"></script>
+<link rel="stylesheet" href="./assets/tanisha-krish/seven-events.css?v=20261206_181400">
+<script defer src="./assets/tanisha-krish/seven-events.js?v=20261206_175226"></script>
 <!-- TK-SEVEN-EVENTS-END -->
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <!-- TK-EXTRAS-START -->
@@ -126,7 +126,7 @@
 <!-- TK-LAST-END -->
 <!-- TK-CLIENT-FINAL-START -->
 <link rel="stylesheet" href="./assets/tanisha-krish/client-final.css?v=20261204_172329">
-<script src="./assets/tanisha-krish/client-final.js?v=20261204_172329"></script>
+<script src="./assets/tanisha-krish/client-final.js?v=20261206_153057"></script>
 <!-- TK-CLIENT-FINAL-END -->
 </head>
   <body>
@@ -135,17 +135,364 @@
 
 <!-- TK-CALENDAR-START -->
 <link rel="stylesheet" href="./assets/tanisha-krish/calendar.css?v=20261204_022839">
-<script defer src="./assets/tanisha-krish/calendar.js?v=20261204164618"></script>
+<script defer src="./assets/tanisha-krish/calendar.js?v=20261206_154026"></script>
 <!-- TK-CALENDAR-END -->
 <!-- TK-WEDDING-MAPS-START -->
 <link rel="stylesheet" href="./assets/tanisha-krish/wedding-maps.css?v=20261204_144722">
-<script defer src="./assets/tanisha-krish/wedding-maps.js?v=20261204_144722"></script>
+<script defer src="./assets/tanisha-krish/wedding-maps.js?v=20261206_155423"></script>
 <!-- TK-WEDDING-MAPS-END -->
 <!-- TK-FINAL-LAYOUT-START -->
 <link rel="stylesheet" href="./assets/tanisha-krish/wedding-final-layout.css?v=20261204153812">
-<script defer src="./assets/tanisha-krish/wedding-final-layout.js?v=20261204_151255"></script>
+<script defer src="./assets/tanisha-krish/wedding-final-layout.js?v=20261206_153429"></script>
 <!-- TK-FINAL-LAYOUT-END -->
 
 
-<script defer src="./assets/tanisha-krish/family-firm.js?v=20261204_181629"></script>
+
+
+
+<script id="tk-venue-format">
+(function () {
+
+    function formatVenue() {
+
+        const walker = document.createTreeWalker(
+            document.body,
+            NodeFilter.SHOW_TEXT
+        );
+
+        let node;
+        const matches = [];
+
+        while (node = walker.nextNode()) {
+
+            const parent = node.parentElement;
+
+            if (!parent) continue;
+
+            if (parent.closest(
+                "script, style, noscript, .tk-venue-formatted"
+            )) continue;
+
+            if (/Satayanarayan\s+Kuteer,\s*Domalguda,\s*Himayatnagar,\s*Hyderabad/i.test(node.nodeValue)) {
+                matches.push(node);
+            }
+        }
+
+        matches.forEach(node => {
+
+            const venue = document.createElement("span");
+
+            venue.className = "tk-venue-formatted";
+
+            venue.innerHTML = `
+                <span style="
+                    display:block;
+                    font-size:1em;
+                    font-family:inherit;
+                    color:inherit;
+                ">Satayanarayan Kuteer</span>
+
+                <span style="
+                    display:block;
+                    font-size:0.75em;
+                    line-height:1.4;
+                    margin-top:2px;
+                    font-family:inherit;
+                    color:inherit;
+                    white-space:normal;
+                ">(Domalguda, Himayatnagar, Hyderabad)</span>
+            `;
+
+            node.parentNode.replaceChild(venue, node);
+
+            console.log("TK: Venue brackets and font updated.");
+        });
+    }
+
+    function start() {
+
+        formatVenue();
+
+        const observer = new MutationObserver(formatVenue);
+
+        observer.observe(document.body, {
+            childList:true,
+            subtree:true,
+            characterData:true
+        });
+
+        setInterval(formatVenue, 1500);
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", start);
+    } else {
+        start();
+    }
+
+})();
+</script>
+<script id="tk-carnival-map">
+(function () {
+
+    const mapUrl = "https://www.google.com/maps/dir/?api=1&destination=17.2806644,78.4066394&travelmode=driving";
+
+    function addCarnivalMap() {
+
+        if (document.getElementById("tk-carnival-directions")) return;
+
+        const walker = document.createTreeWalker(
+            document.body,
+            NodeFilter.SHOW_TEXT
+        );
+
+        let node;
+
+        while (node = walker.nextNode()) {
+
+            const parent = node.parentElement;
+
+            if (!parent) continue;
+
+            if (parent.closest("script,style,noscript")) continue;
+
+            if (!/^Surya\s+Lawns$/i.test(node.nodeValue.trim())) continue;
+
+            if (!parent.getClientRects().length) continue;
+
+            const wrapper = document.createElement("div");
+
+            wrapper.id = "tk-carnival-directions";
+
+            wrapper.style.cssText = `
+                display:block;
+                position:relative;
+                text-align:center;
+                margin:8px auto 0;
+                z-index:20;
+                pointer-events:auto;
+            `;
+
+            const link = document.createElement("a");
+
+            link.href = mapUrl;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+
+            link.style.cssText = `
+                display:inline-flex;
+                align-items:center;
+                justify-content:center;
+                gap:7px;
+                padding:7px 15px;
+                border:1px solid currentColor;
+                border-radius:30px;
+                color:inherit;
+                font-family:inherit;
+                font-size:0.9em;
+                text-decoration:none;
+                pointer-events:auto;
+                background:transparent;
+            `;
+
+            link.innerHTML = `
+                <svg width="14" height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7">
+                    <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/>
+                    <circle cx="12" cy="10" r="2.5"/>
+                </svg>
+                Get Directions &#8599;
+            `;
+
+            wrapper.appendChild(link);
+
+            parent.insertAdjacentElement("afterend", wrapper);
+
+            console.log("TK: Carnival location added.");
+
+            return;
+        }
+    }
+
+    function start() {
+
+        addCarnivalMap();
+
+        const observer = new MutationObserver(addCarnivalMap);
+
+        observer.observe(document.body, {
+            childList:true,
+            subtree:true,
+            characterData:true
+        });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", start);
+    } else {
+        start();
+    }
+
+})();
+</script>
+
+<script id="tk-remove-love-story">
+(function () {
+
+    function cleanLoveStory() {
+
+        const elements = document.querySelectorAll(
+            "p, h1, h2, h3, div, span"
+        );
+
+        elements.forEach(el => {
+
+            if (el.querySelector("img, video, canvas")) return;
+
+            const value = el.textContent
+                .replace(/\s+/g, " ")
+                .trim();
+
+            if (
+                /^In each other,?$/i.test(value) ||
+                /^We found the kind of love/i.test(value) ||
+                /^A love built on friendship/i.test(value) ||
+                /^and choosing one another/i.test(value) ||
+                /^Now, surrounded by the people/i.test(value) ||
+                /^we cannot wait to celebrate/i.test(value) ||
+                /^Pack your bags, bring your love/i.test(value) ||
+                /^and join us for a celebration/i.test(value) ||
+                /^[-–—]\s*Tanisha\s*&\s*Krish/i.test(value)
+            ) {
+                if (value.length > 800) return;
+
+                if (
+                    el.style.getPropertyValue("display") !== "none"
+                ) {
+                    el.style.setProperty(
+                        "display", "none", "important"
+                    );
+                }
+            }
+        });
+    }
+
+    function start() {
+
+        cleanLoveStory();
+
+        const observer = new MutationObserver(cleanLoveStory);
+
+        observer.observe(document.body, {
+            childList: true,
+            subtree: true,
+            characterData: true
+        });
+
+        console.log("TK: Love story cleanup active.");
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", start);
+    } else {
+        start();
+    }
+
+})();
+</script>
+<script id="tk-couple-name-design">
+(function () {
+
+    function updateCoupleName() {
+
+        if (document.getElementById("tk-styled-couple-name")) return;
+
+        const images = document.querySelectorAll("img");
+
+        for (const img of images) {
+
+            const src = img.getAttribute("src") || "";
+
+            if (!/page1-text1/i.test(src)) continue;
+
+            const name = document.createElement("div");
+
+            name.id = "tk-styled-couple-name";
+
+            name.style.cssText = `
+                display:block !important;
+                position:relative;
+                width:100%;
+                text-align:center;
+                margin:15px auto 10px;
+                padding:5px 0;
+                color:#96712c;
+                font-family:'Great Vibes', cursive;
+                font-size:clamp(32px, 5.5vh, 48px);
+                font-weight:400;
+                line-height:1.3;
+                opacity:1 !important;
+                visibility:visible !important;
+            `;
+
+            name.innerHTML = `
+                Tanisha &amp; Krish
+                <div style="
+                    display:flex;
+                    align-items:center;
+                    justify-content:center;
+                    gap:10px;
+                    margin-top:10px;
+                ">
+                    <span style="
+                        width:65px;
+                        border-top:1px solid #b59b60;
+                    "></span>
+                    <span style="
+                        font-size:16px;
+                        color:#96712c;
+                    ">&#9829;</span>
+                    <span style="
+                        width:65px;
+                        border-top:1px solid #b59b60;
+                    "></span>
+                </div>
+            `;
+
+            img.style.setProperty(
+                "display", "none", "important"
+            );
+
+            img.insertAdjacentElement("afterend", name);
+
+            console.log("TK: Couple name design updated.");
+
+            return;
+        }
+    }
+
+    function start() {
+
+        updateCoupleName();
+
+        const observer = new MutationObserver(updateCoupleName);
+
+        observer.observe(document.body, {
+            childList:true,
+            subtree:true
+        });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", start);
+    } else {
+        start();
+    }
+
+})();
+</script>
+<script defer src="./assets/tanisha-krish/photo-gallery.js?v=20261207_165124"></script>
 </body></html>
