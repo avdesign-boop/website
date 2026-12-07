@@ -12,7 +12,7 @@
             time:"11:01 AM onwards",
             start:"110100",
             end:"130000",
-            venue:"Shikhara One, Attapur",
+            venue: "Satayanarayan Kuteer, Domalguda, Himayatnagar, Hyderabad",
             subtitle:"A beautiful beginning to our celebrations",
             theme:"gold",
             bg:"page6-bg-CL7pcC8m.png",
@@ -26,7 +26,7 @@
             time:"11:01 AM onwards",
             start:"110100",
             end:"180000",
-            venue:"Ginger Hyderabad, Airport Road",
+            venue: "Satayanarayan Kuteer, Domalguda, Himayatnagar, Hyderabad",
             subtitle:"Colours of love and happiness",
             theme:"green",
             bg:"page4-bg-2Cy-MHqh.png",
@@ -265,7 +265,7 @@
 
             if (couple) {
                 couple.src =
-                    "./assets/tanisha-krish/haldi.png";
+                    "./assets/tanisha-krish/haldi-stage.png";
 
                 couple.classList.add("tk-haldi-couple");
 
