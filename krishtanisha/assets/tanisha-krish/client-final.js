@@ -58,7 +58,7 @@
     }
 
     // Update Agarwal family firm details.
-    function updateFamily() {
+    function updateFamily() { return;
 
         const elements = [
             ...document.querySelectorAll("#root *")

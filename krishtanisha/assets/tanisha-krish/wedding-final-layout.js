@@ -212,13 +212,27 @@
 
                 <hr class="tk-family-divider">
 
-                <p class="tk-family-line">
-                    Firm Jawaharlal Ramratan Agarwal
-                </p>
+                <p class="tk-family-label">
+    Firm
+</p>
 
-                <p class="tk-family-line">
-                    Malawat Pariwar
-                </p>
+<p class="tk-family-line">
+    Jawaharlal Ramratanlal Agarwal
+</p>
+
+<p class="tk-family-line">
+    Malawat Parivar
+</p>
+
+<p class="tk-family-line" style="margin-top:5px;">
+    Pooja Sarees Couture, Banjara Hills
+</p>
+
+<p class="tk-family-line" style="margin-top:5px;">
+    Madhuram Ventures, Banjara Hills
+</p>
+
+<hr class="tk-family-divider">
             `;
 
             let parent = card.parentElement;
@@ -251,17 +265,11 @@
                     Best Wishes
                 </h3>
 
-                <p class="tk-family-line">
-                    Ramesh
-                </p>
+                
 
-                <p class="tk-family-line">
-                    Deepesh
-                </p>
+                
 
-                <p class="tk-family-line">
-                    Ritesh
-                </p>
+                
             `;
 
             console.info(
