@@ -138,6 +138,37 @@
                     alt="Scan to open wedding photo gallery"
                     loading="lazy"
                 >
+<div class="tk-gallery-link" style="
+    text-align:center;
+    margin:15px auto 24px;
+">
+    <a href="https://photos.rakkeshsoni.com/tanishas-teej-ka-tyohaar/face-search/media/my-photos"
+       target="_blank"
+       rel="noopener noreferrer"
+       style="
+           display:inline-block;
+           background:#8b2340;
+           color:#fff8e8;
+           border:1px solid #c6a36a;
+           border-radius:30px;
+           padding:12px 26px;
+           font-family:inherit;
+           font-size:14px;
+           text-decoration:none;
+           letter-spacing:0.5px;
+           box-shadow:0 3px 10px rgba(139,35,64,.15);
+       ">
+        View Your Photos &#8599;
+    </a>
+
+    <p style="
+        font-size:11px;
+        color:#9c793c;
+        margin:8px 0 0;
+    ">
+        Tap here to open the Photo Gallery
+    </p>
+</div>
 
                 <h3>Here's how to find your photos:</h3>
 
