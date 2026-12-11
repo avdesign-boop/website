@@ -3,7 +3,7 @@
 
     const base = "./assets/";
 
-    const events = [
+    const allEvents = [
         {
             id:"biyahaat",
             name:"Biyahaat",
@@ -100,14 +100,12 @@
         }
     ];
 
-    // Pages can hide events by setting window.TK_REMOVE_EVENTS = ["id", ...]
-    const removed = window.TK_REMOVE_EVENTS || [];
+    // A page can set window.TK_EVENTS = ["id", ...] to choose which events show
+    const events = window.TK_EVENTS
+        ? allEvents.filter(e => window.TK_EVENTS.includes(e.id))
+        : allEvents;
 
-    if (removed.length) {
-        const css = document.createElement("style");
-        css.textContent = ".tk-removed-event{display:none!important}";
-        document.head.appendChild(css);
-    }
+    const pages = events.filter(e => e.page).map(e => e.page);
 
     function calendarURL(e) {
         const date = "202612" + e.day;
@@ -400,7 +398,7 @@
         hideStaticItinerary();
         const originals = {};
 
-        for (const page of [4,5,6,7]) {
+        for (const page of pages) {
             originals[page] = findOriginalScene(page);
 
             if (!originals[page]) return;
@@ -408,9 +406,9 @@
 
         const unique = new Set(Object.values(originals));
 
-        if (unique.size !== 4) return;
+        if (unique.size !== pages.length) return;
 
-        const parent = originals[4].parentElement;
+        const parent = originals[pages[0]].parentElement;
 
         if (!Object.values(originals).every(
             scene => scene.parentElement === parent
@@ -423,11 +421,10 @@
             return;
         }
 
-        const first = originals[4];
+        const first = originals[pages[0]];
 
         // New events before existing wedding scenes
-        for (const e of events.slice(0,3)) {
-            if (removed.includes(e.id)) continue;
+        for (const e of events.filter(e => !e.page)) {
             if (!document.getElementById("tk-event-"+e.id)) {
                 parent.insertBefore(createNewScene(e),first);
             }
@@ -435,15 +432,13 @@
 
         // Update existing animated sections
         events.filter(e => e.page).forEach(e => {
-            if (removed.includes(e.id)) {
-                originals[e.page].classList.add("tk-removed-event");
-                return;
-            }
             updateOriginalScene(e,originals[e.page]);
         });
 
         // Chronological order: Sagai before Haldi
-        parent.insertBefore(originals[5],originals[4]);
+        if (originals[4]) {
+            parent.insertBefore(originals[5],originals[4]);
+        }
 
         parent.dataset.tkSevenEvents = "ready";
 
