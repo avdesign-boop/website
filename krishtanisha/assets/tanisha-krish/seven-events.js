@@ -105,7 +105,7 @@
         ? allEvents.filter(e => window.TK_EVENTS.includes(e.id))
         : allEvents;
 
-    const pages = events.filter(e => e.page).map(e => e.page);
+    const pages = events.filter(e => e.page).map(e => e.page).sort();
 
     function calendarURL(e) {
         const date = "202612" + e.day;
