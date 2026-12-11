@@ -100,6 +100,15 @@
         }
     ];
 
+    // Pages can hide events by setting window.TK_REMOVE_EVENTS = ["id", ...]
+    const removed = window.TK_REMOVE_EVENTS || [];
+
+    if (removed.length) {
+        const css = document.createElement("style");
+        css.textContent = ".tk-removed-event{display:none!important}";
+        document.head.appendChild(css);
+    }
+
     function calendarURL(e) {
         const date = "202612" + e.day;
 
@@ -418,6 +427,7 @@
 
         // New events before existing wedding scenes
         for (const e of events.slice(0,3)) {
+            if (removed.includes(e.id)) continue;
             if (!document.getElementById("tk-event-"+e.id)) {
                 parent.insertBefore(createNewScene(e),first);
             }
@@ -425,6 +435,10 @@
 
         // Update existing animated sections
         events.filter(e => e.page).forEach(e => {
+            if (removed.includes(e.id)) {
+                originals[e.page].classList.add("tk-removed-event");
+                return;
+            }
             updateOriginalScene(e,originals[e.page]);
         });
 
