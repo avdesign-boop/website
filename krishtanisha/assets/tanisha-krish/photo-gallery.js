@@ -199,8 +199,94 @@
 
         section.insertAdjacentElement("afterend", gallery);
 
+        gallery.insertAdjacentElement("afterend", instagramSection());
+
         console.log("TK: Photo gallery added after Pre Wedding.");
 
+    }
+
+    function instagramSection() {
+
+        const insta = document.createElement("section");
+
+        insta.id = "tk-instagram";
+
+        insta.innerHTML = `
+            <style>
+                #tk-instagram {
+                    padding: 0 22px 42px;
+                    background: #f5e9d0;
+                    color: #634b26;
+                    text-align: center;
+                    font-family: Georgia, serif;
+                }
+
+                #tk-instagram .tk-insta-card {
+                    border: 1px solid #c6a36a;
+                    border-radius: 18px;
+                    padding: 30px 18px;
+                    background: rgba(255,255,255,.35);
+                }
+
+                #tk-instagram h2 {
+                    font-family: "Great Vibes", cursive;
+                    font-size: clamp(28px, 8vw, 40px);
+                    font-weight: 400;
+                    color: #8b2340;
+                    line-height: 1.2;
+                    margin: 0 0 14px;
+                }
+
+                #tk-instagram p {
+                    font-size: 13px;
+                    line-height: 1.8;
+                    margin: 0 0 22px;
+                }
+
+                #tk-instagram a {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 10px;
+                    background: #8b2340;
+                    color: #fff8e8;
+                    border: 1px solid #c6a36a;
+                    border-radius: 30px;
+                    padding: 12px 26px;
+                    font-size: 14px;
+                    text-decoration: none;
+                    letter-spacing: 0.5px;
+                    box-shadow: 0 3px 10px rgba(139,35,64,.15);
+                }
+
+                #tk-instagram svg {
+                    width: 20px;
+                    height: 20px;
+                }
+            </style>
+
+            <div class="tk-insta-card">
+                <h2>More Moments, More Memories, More Us!</h2>
+
+                <p>
+                    Find us on Instagram and follow along as we
+                    turn beautiful moments into forever memories.
+                </p>
+
+                <a href="https://www.instagram.com/krishgottangled?cnvx=MWVtZzh4MHc5a2lmMw=="
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="2" aria-hidden="true">
+                        <rect x="3" y="3" width="18" height="18" rx="5"/>
+                        <circle cx="12" cy="12" r="4"/>
+                        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+                    </svg>
+                    Follow on Instagram
+                </a>
+            </div>
+        `;
+
+        return insta;
     }
 
     function start() {
