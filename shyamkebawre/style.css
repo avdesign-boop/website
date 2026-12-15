@@ -1,0 +1,1653 @@
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    background: #100b07;
+    color: #ffe3a4;
+    font-family: Georgia, serif;
+}
+
+main {
+    width: 100%;
+    max-width: 480px;
+    margin: auto;
+}
+
+#opening {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    overflow: hidden;
+    container-type: inline-size;
+    background: #170d06;
+}
+
+#goldStage {
+    position: absolute;
+    inset: 0;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.gold-bg {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(
+            ellipse at 50% 42%,
+            #b77a3540,
+            transparent 60%
+        ),
+        linear-gradient(
+            transparent,
+            #120a06aa
+        ),
+        url(assets/golden-v13/background.jpg)
+        center / cover;
+}
+
+.om-left,
+.om-right {
+    position: absolute;
+    top: 0;
+    width: 48%;
+    height: 38%;
+    background:
+        url(assets/golden-v13/om-decoration.jpg)
+        center / cover;
+
+    mask-image: linear-gradient(
+        black 10%,
+        transparent 100%
+    );
+
+    opacity: .8;
+    animation: omFloat 5s ease-in-out infinite alternate;
+}
+
+.om-left {
+    left: 0;
+}
+
+.om-right {
+    right: 0;
+    transform: scaleX(-1);
+}
+
+.organizer-logo {
+    position: absolute;
+    top: 3%;
+    left: 50%;
+    width: 23%;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    z-index: 7;
+
+    mask-image: radial-gradient(
+        ellipse,
+        black 65%,
+        transparent 100%
+    );
+}
+
+.gold-rays {
+    position: absolute;
+    inset: -30%;
+    background: conic-gradient(
+        from 0deg,
+        transparent,
+        #ffd98b14,
+        transparent,
+        #ffbd551c,
+        transparent,
+        #fff0bb20,
+        transparent
+    );
+
+    animation: rotateRays 22s linear infinite;
+    mix-blend-mode: screen;
+}
+
+#shyamShadow,
+#nishanArtwork,
+#babaArtwork {
+    position: absolute;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    opacity: 0;
+}
+
+#shyamShadow {
+    top: 17%;
+    left: 0;
+    width: 100%;
+    height: 48%;
+
+    background-image:
+        url(assets/golden-v13/shyam-shadow.jpg);
+
+    mask-image: radial-gradient(
+        ellipse at center,
+        black 45%,
+        transparent 75%
+    );
+
+    z-index: 2;
+}
+
+#mahotsavLogo {
+    position: absolute;
+    top: 48%;
+    left: 10%;
+    width: 80%;
+    height: 42%;
+
+    background:
+        url(assets/golden-v13/mahotsav.jpg)
+        center / contain no-repeat;
+
+    mask-image: radial-gradient(
+        ellipse,
+        black 53%,
+        transparent 76%
+    );
+
+    z-index: 6;
+}
+
+#goldStage[data-scene="opening"] #shyamShadow {
+    animation: shyamRise 2.8s
+        cubic-bezier(.12,.65,.24,1) both;
+}
+
+#goldStage[data-scene="opening"] #mahotsavLogo {
+    animation:
+        logoEntrance 1.5s 1.3s both,
+        logoBlink 2s 2.8s infinite;
+}
+
+#goldStage[data-scene="date"] #shyamShadow {
+    top: 13%;
+    height: 35%;
+    opacity: 1;
+}
+
+#goldStage[data-scene="date"] #mahotsavLogo {
+    top: 34%;
+    height: 34%;
+    animation: logoBlink 2s infinite;
+}
+
+/* Nishan Yatra */
+
+#nishanArtwork {
+    top: 21%;
+    left: 3%;
+    width: 94%;
+    height: 53%;
+
+    background-image:
+        url(assets/golden-v13/nishan-krishna.jpg);
+
+    mask-image: radial-gradient(
+        ellipse,
+        black 49%,
+        transparent 77%
+    );
+
+    filter: sepia(.35) saturate(.95);
+    z-index: 2;
+}
+
+#goldStage[data-scene="nishan"] #nishanArtwork {
+    animation: shyamRise 2s ease-out both;
+}
+
+#goldStage[data-scene="nishan"] #mahotsavLogo {
+    top: 12%;
+    left: 30%;
+    width: 40%;
+    height: 23%;
+    animation: logoBlink 2s infinite;
+}
+
+/* Baba and participants */
+
+#babaArtwork {
+    top: 13%;
+    left: 5%;
+    width: 90%;
+    height: 46%;
+
+    background-image:
+        url(assets/golden-v13/baba.jpg);
+
+    mask-image: radial-gradient(
+        ellipse,
+        black 48%,
+        transparent 76%
+    );
+
+    filter: sepia(.25);
+    z-index: 2;
+}
+
+#goldStage[data-scene="baba"] #babaArtwork,
+#goldStage[data-scene="seva"] #babaArtwork,
+#goldStage[data-scene="participant"] #babaArtwork,
+#goldStage[data-scene="closing"] #babaArtwork {
+    opacity: 1;
+}
+
+#artistPortrait {
+    position: absolute;
+    left: 50%;
+    bottom: 18%;
+    width: 77%;
+    height: 33%;
+
+    object-fit: contain;
+    object-position: center bottom;
+
+    transform: translateX(-50%);
+
+    mask-image: linear-gradient(
+        black 0%,
+        black 82%,
+        transparent 100%
+    );
+
+    z-index: 4;
+}
+
+#artistPortrait.artist-enter {
+    animation: artistRise 1.3s ease both;
+}
+
+#goldStage[data-scene="participant"] #mahotsavLogo,
+#goldStage[data-scene="seva"] #mahotsavLogo,
+#goldStage[data-scene="baba"] #mahotsavLogo,
+#goldStage[data-scene="closing"] #mahotsavLogo {
+    top: 65%;
+    left: 23%;
+    width: 54%;
+    height: 25%;
+    animation: logoBlink 2.4s infinite;
+}
+
+/* Golden event information */
+
+#goldDetails {
+    position: absolute;
+    left: 5%;
+    right: 5%;
+    bottom: 4%;
+
+    color: #ffe3a4;
+    text-align: center;
+    line-height: 1.3;
+    font-size: 4cqw;
+
+    text-shadow:
+        0 2px 3px #000,
+        0 0 12px #d18b32;
+
+    z-index: 8;
+}
+
+#goldDetails strong {
+    display: block;
+    font-size: 5.4cqw;
+}
+
+#goldDetails .day {
+    font-size: 3cqw;
+    letter-spacing: .16em;
+}
+
+#goldDetails .date-number {
+    font-size: 11cqw;
+    font-weight: 800;
+    line-height: 1;
+}
+
+#goldDetails .month {
+    font-size: 5cqw;
+    font-weight: bold;
+}
+
+#goldDetails .venue {
+    margin-top: .7cqw;
+    font-weight: bold;
+}
+
+#goldDetails.text-enter > * {
+    animation: textReveal .7s both;
+}
+
+#goldDetails.text-enter > :nth-child(2) {
+    animation-delay: .2s;
+}
+
+#goldDetails.text-enter > :nth-child(3) {
+    animation-delay: .4s;
+}
+
+#goldDetails.text-enter > :nth-child(4) {
+    animation-delay: .6s;
+}
+
+#goldDetails.text-enter > :nth-child(5) {
+    animation-delay: .8s;
+}
+
+#goldDetails.text-enter > :nth-child(6) {
+    animation-delay: 1s;
+}
+
+#goldStage[data-scene="participant"] #goldDetails {
+    bottom: 5%;
+}
+
+#goldStage[data-scene="seva"] #goldDetails {
+    bottom: 3.5%;
+}
+
+/* Golden particles */
+
+#goldParticles {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 7;
+}
+
+#goldParticles i {
+    position: absolute;
+    bottom: -5%;
+    border-radius: 50%;
+    background: #fff0bd;
+
+    box-shadow:
+        0 0 6px #ffd06b,
+        0 0 14px #e49a35;
+
+    animation:
+        particleRise
+        var(--duration)
+        var(--delay)
+        infinite linear;
+}
+
+#skip,
+#replay {
+    position: absolute;
+    top: 2%;
+    right: 3%;
+
+    border: 1px solid #b88b45;
+    border-radius: 20px;
+    background: #21150dd9;
+    color: #ffe3a4;
+    padding: 6px 10px;
+    font-size: 10px;
+    cursor: pointer;
+    z-index: 10;
+}
+
+@keyframes shyamRise {
+    from {
+        opacity: 0;
+        transform: translateY(75%) scale(.92);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes logoEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(25%) scale(.85);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes logoBlink {
+    0%,100% {
+        filter: brightness(1);
+    }
+    50% {
+        filter: brightness(1.4)
+            drop-shadow(0 0 9px #ffd27a);
+    }
+}
+
+@keyframes artistRise {
+    from {
+        opacity: 0;
+        transform: translate(-50%,18%);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%,0);
+    }
+}
+
+@keyframes textReveal {
+    from {
+        opacity: 0;
+        transform: translateY(9px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes rotateRays {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes omFloat {
+    from {
+        translate: 0 -8px;
+        opacity: .55;
+    }
+    to {
+        translate: 0 8px;
+        opacity: .9;
+    }
+}
+
+@keyframes particleRise {
+    0% {
+        transform: translateY(0);
+        opacity: 0;
+    }
+    25% {
+        opacity: .9;
+    }
+    80% {
+        opacity: .7;
+    }
+    100% {
+        transform: translateY(-850px);
+        opacity: 0;
+    }
+}
+
+/* Scrollable invitation details */
+
+#invitation {
+    text-align: center;
+    padding: 38px 20px;
+
+    background: linear-gradient(
+        #21150c,
+        #4a2b13,
+        #170e08
+    );
+
+    line-height: 1.6;
+}
+
+#artists {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+#artists figure {
+    margin: 0;
+}
+
+#artists img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: contain;
+    object-position: center bottom;
+}
+
+#artists figcaption {
+    padding: 8px;
+    color: #ffe0a0;
+}
+
+@media(prefers-reduced-motion:reduce) {
+    * {
+        animation-duration: .01ms !important;
+        animation-delay: 0ms !important;
+    }
+}
+
+/* SHYAM V14 START */
+
+/* Remove previous Krishna and Baba artwork */
+
+#nishanArtwork,
+#babaArtwork {
+    display: none !important;
+}
+
+/* Independent golden sun */
+
+#divineSun {
+    position: absolute;
+    top: 15%;
+    left: 50%;
+    width: 108%;
+    aspect-ratio: 1;
+
+    transform: translateX(-50%);
+
+    background:
+        url(assets/golden-v14/golden-sun.svg)
+        center / contain no-repeat;
+
+    opacity: .9;
+    z-index: 1;
+
+    pointer-events: none;
+}
+
+/* Approved Krishna artwork across every scene */
+
+#goldStage #shyamShadow {
+    position: absolute;
+
+    top: 25%;
+    left: -7%;
+    width: 114%;
+    height: 43%;
+
+    background:
+        url(assets/golden-v14/shyam-approved.png)
+        center / contain no-repeat;
+
+    mask-image: radial-gradient(
+        ellipse at 50% 48%,
+        black 43%,
+        black 58%,
+        transparent 77%
+    );
+
+    opacity: 1;
+    z-index: 3;
+
+    animation: none;
+}
+
+/* First reveal: only the sun */
+
+#goldStage[data-scene="opening"] #divineSun {
+    animation:
+        divineSunReveal 1.6s ease-out both,
+        divineSunGlow 4s 1.6s infinite alternate;
+}
+
+/* Second reveal: Krishna rises independently */
+
+#goldStage[data-scene="opening"] #shyamShadow {
+    animation:
+        approvedShyamRise 2.4s 1.3s
+        cubic-bezier(.16,.8,.24,1) both;
+}
+
+/* Third reveal: English golden title */
+
+#goldStage[data-scene="opening"] #mahotsavLogo {
+    top: 51%;
+    left: 8%;
+    width: 84%;
+    height: 42%;
+
+    animation:
+        approvedTitleReveal 1.3s 3.1s both,
+        approvedTitleGlow 2.2s 4.4s infinite;
+}
+
+/* Date scene */
+
+#goldStage[data-scene="date"] #shyamShadow {
+    top: 16%;
+    height: 35%;
+}
+
+#goldStage[data-scene="date"] #divineSun {
+    top: 10%;
+    width: 92%;
+}
+
+#goldStage[data-scene="date"] #mahotsavLogo {
+    top: 35%;
+    height: 32%;
+}
+
+/* Same artwork for all following scenes */
+
+#goldStage[data-scene="nishan"] #shyamShadow,
+#goldStage[data-scene="baba"] #shyamShadow,
+#goldStage[data-scene="seva"] #shyamShadow,
+#goldStage[data-scene="participant"] #shyamShadow,
+#goldStage[data-scene="closing"] #shyamShadow {
+    top: 15%;
+    height: 37%;
+    opacity: 1;
+}
+
+#goldStage[data-scene="nishan"] #divineSun,
+#goldStage[data-scene="baba"] #divineSun,
+#goldStage[data-scene="seva"] #divineSun,
+#goldStage[data-scene="participant"] #divineSun,
+#goldStage[data-scene="closing"] #divineSun {
+    top: 9%;
+    width: 94%;
+}
+
+/* Nishan scene without old flag artwork */
+
+#goldStage[data-scene="nishan"] #mahotsavLogo {
+    top: 44%;
+    left: 16%;
+    width: 68%;
+    height: 32%;
+}
+
+#goldStage[data-scene="nishan"] #goldDetails {
+    bottom: 5%;
+}
+
+/* Participant entry below Krishna */
+
+#goldStage[data-scene="participant"] #artistPortrait {
+    bottom: 17%;
+    height: 34%;
+    width: 82%;
+
+    z-index: 5;
+}
+
+#goldStage[data-scene="participant"] #mahotsavLogo {
+    top: 68%;
+    left: 24%;
+    width: 52%;
+    height: 23%;
+
+    z-index: 6;
+}
+
+#goldStage[data-scene="participant"] #goldDetails {
+    bottom: 4%;
+}
+
+#goldStage[data-scene="participant"] #goldDetails strong {
+    font-size: 5cqw;
+    color: #ffe4a0;
+}
+
+/* Smooth entrance animations */
+
+@keyframes divineSunReveal {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) scale(.65);
+    }
+    to {
+        opacity: .95;
+        transform: translateX(-50%) scale(1);
+    }
+}
+
+@keyframes divineSunGlow {
+    from {
+        filter: brightness(.95);
+    }
+    to {
+        filter: brightness(1.22);
+    }
+}
+
+@keyframes approvedShyamRise {
+    from {
+        opacity: 0;
+        transform: translateY(85%);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes approvedTitleReveal {
+    from {
+        opacity: 0;
+        transform: translateY(18%) scale(.85);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes approvedTitleGlow {
+    0%,100% {
+        filter: brightness(1);
+    }
+    50% {
+        filter: brightness(1.3)
+                drop-shadow(0 0 12px #ffd88b);
+    }
+}
+
+/* SHYAM V14 END */
+
+/* SHYAM V15 SPONSORS START */
+
+#sponsorPanel {
+    position: absolute;
+    inset: 0;
+
+    display: none;
+    z-index: 8;
+}
+
+#goldStage[data-scene="sponsors"] #sponsorPanel {
+    display: block;
+}
+
+/* Continue approved Krishna artwork */
+
+#goldStage[data-scene="sponsors"] #shyamShadow {
+    top: 13%;
+    left: -7%;
+    width: 114%;
+    height: 35%;
+
+    opacity: .65;
+}
+
+#goldStage[data-scene="sponsors"] #divineSun {
+    top: 7%;
+    width: 90%;
+    opacity: .8;
+}
+
+/* English Mahotsav logo */
+
+#goldStage[data-scene="sponsors"] #mahotsavLogo {
+    top: 27%;
+    left: 20%;
+    width: 60%;
+    height: 27%;
+
+    animation: logoBlink 2.5s infinite;
+}
+
+/* Sponsored By heading */
+
+.sponsor-heading {
+    position: absolute;
+    top: 54%;
+    left: 0;
+    width: 100%;
+
+    margin: 0;
+
+    color: #ffe1a0;
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: 7cqw;
+    font-weight: 600;
+
+    text-shadow:
+        0 2px 5px #000,
+        0 0 14px #d9a348;
+
+    animation:
+        sponsorHeadingReveal
+        1s .5s both;
+}
+
+.sponsor-divider {
+    position: absolute;
+    top: 61%;
+    left: 20%;
+    width: 60%;
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #f5d08a,
+        transparent
+    );
+
+    animation:
+        sponsorHeadingReveal
+        1s .8s both;
+}
+
+/* Preserve complete original sponsor image */
+
+.sponsor-image {
+    position: absolute;
+
+    top: 64%;
+    left: 2%;
+    width: 96%;
+    height: auto;
+    max-height: 32%;
+
+    object-fit: contain;
+
+    border: 1px solid #d9ae63;
+    border-radius: 3px;
+
+    box-shadow:
+        0 0 18px #c98e3c55,
+        0 10px 30px #0009;
+
+    animation:
+        sponsorImageRise
+        1.6s 1.1s
+        cubic-bezier(.15,.7,.25,1)
+        both;
+}
+
+#goldStage[data-scene="sponsors"] #goldDetails {
+    display: none;
+}
+
+@keyframes sponsorHeadingReveal {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes sponsorImageRise {
+    from {
+        opacity: 0;
+        transform: translateY(65%) scale(.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* SHYAM V15 SPONSORS END */
+
+#sponsorDirectory {
+    padding: 28px 12px;
+    text-align: center;
+
+    background: linear-gradient(
+        #170e08,
+        #392414,
+        #170e08
+    );
+
+    color: #ffe1a0;
+}
+
+#sponsorDirectory h2 {
+    font-size: 26px;
+    text-shadow: 0 0 10px #bc853b;
+}
+
+#sponsorDirectory img {
+    display: block;
+    width: 100%;
+    height: auto;
+
+    border: 1px solid #c99b50;
+    border-radius: 4px;
+}
+
+#sponsorDirectory small {
+    display: block;
+    margin-top: 12px;
+    font-size: 12px;
+    color: #d8b77c;
+}
+
+/* SHYAM V15.2 SCROLL ARROW START */
+
+html {
+    scroll-behavior: smooth;
+}
+
+#scrollDownArrow {
+    position: absolute;
+    bottom: 0.8%;
+    left: 50%;
+
+    width: 22px;
+    height: 22px;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    transform: translateX(-50%);
+
+    color: #ffe1a0;
+    background: rgba(255,220,150,.07);
+
+    border: 1px solid rgba(220,175,95,.65);
+    border-radius: 50%;
+
+    text-decoration: none;
+    cursor: pointer;
+    z-index: 20;
+
+    box-shadow: 0 0 8px #d6a34b44;
+}
+
+/* Show only after animation completes */
+
+#goldStage:has(#replay:not([hidden]))
+#scrollDownArrow {
+    display: flex;
+    animation: smallArrowFloat 1.8s
+        ease-in-out infinite;
+}
+
+#scrollDownArrow:hover {
+    background: rgba(255,220,150,.18);
+}
+
+#scrollDownArrow:focus-visible {
+    outline: 2px solid #ffe1a0;
+    outline-offset: 2px;
+}
+
+@keyframes smallArrowFloat {
+    0%,100% {
+        transform: translate(-50%,0);
+    }
+
+    50% {
+        transform: translate(-50%,-3px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    #scrollDownArrow {
+        animation: none !important;
+    }
+}
+
+/* SHYAM V15.2 SCROLL ARROW END */
+
+/* SHYAM V16 CREATIVE PARTNERS START */
+
+#creativePartners {
+    position: relative;
+    overflow: hidden;
+
+    padding: 35px 14px 24px;
+
+    color: #ffe1a0;
+    text-align: center;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            #a7753526,
+            transparent 60%
+        ),
+        linear-gradient(
+            180deg,
+            #170e08,
+            #302013,
+            #170e08
+        );
+}
+
+.partner-heading {
+    margin-bottom: 24px;
+}
+
+.partner-ornament {
+    display: block;
+    color: #e6bd73;
+    font-size: 22px;
+    margin-bottom: 8px;
+
+    text-shadow: 0 0 12px #dba84b;
+}
+
+.partner-heading h2 {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: clamp(23px, 6vw, 30px);
+    font-weight: 600;
+
+    color: #ffe1a0;
+
+    text-shadow:
+        0 2px 4px #000,
+        0 0 12px #c28c3e66;
+}
+
+.partner-divider {
+    width: 65%;
+    height: 1px;
+    margin: 16px auto 0;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #d9af62,
+        transparent
+    );
+}
+
+.partner-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 12px;
+}
+
+.partner-card {
+    min-width: 0;
+
+    padding: 9px 9px 14px;
+
+    border: 1px solid #b68b494f;
+    border-radius: 9px;
+
+    background: linear-gradient(
+        145deg,
+        #50351c40,
+        #160e09b0
+    );
+
+    box-shadow: 0 5px 18px #0003;
+
+    transition:
+        transform .3s ease,
+        border-color .3s ease,
+        box-shadow .3s ease;
+}
+
+.partner-card:hover {
+    transform: translateY(-3px);
+    border-color: #d8ae65;
+
+    box-shadow:
+        0 6px 20px #0005,
+        0 0 15px #b88a3926;
+}
+
+.partner-logo {
+    width: 100%;
+    height: 125px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.partner-logo img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+.partner-logo-dark {
+    background: #050505;
+}
+
+.partner-logo-red {
+    background: #a40000;
+}
+
+.partner-logo-white {
+    background: #fff;
+}
+
+.partner-card h3 {
+    margin: 12px 0 5px;
+
+    font-family: Georgia, serif;
+    font-size: 15px;
+    line-height: 1.3;
+
+    color: #ffe1a0;
+}
+
+.partner-card p {
+    margin: 0;
+
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    line-height: 1.5;
+
+    color: #d2b17b;
+}
+
+/* Live coverage partner */
+
+.partner-live {
+    grid-column: 1 / -1;
+
+    width: 65%;
+    margin: 0 auto 5px;
+
+    padding: 18px 10px;
+}
+
+.partner-live-logo {
+    font-family: Georgia, serif;
+    font-size: 43px;
+    font-weight: bold;
+
+    letter-spacing: -2px;
+    line-height: 1.1;
+
+    color: #edc67c;
+
+    text-shadow:
+        0 2px 4px #000,
+        0 0 14px #d5a34c55;
+}
+
+.partner-live-logo span {
+    font-size: 30px;
+    font-weight: normal;
+}
+
+.partner-bottom-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+    margin-top: 30px;
+
+    color: #d7ac61;
+    font-size: 15px;
+}
+
+.partner-bottom-divider::before,
+.partner-bottom-divider::after {
+    content: "";
+    width: 32%;
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #c69a51,
+        transparent
+    );
+}
+
+/* Scroll reveal */
+
+@supports (animation-timeline: view()) {
+
+    .partner-card {
+        animation: partnerReveal linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 80%;
+    }
+}
+
+@keyframes partnerReveal {
+
+    from {
+        opacity: 0;
+        translate: 0 25px;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+@media (max-width: 360px) {
+
+    .partner-logo {
+        height: 110px;
+    }
+
+    .partner-card h3 {
+        font-size: 13px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .partner-card {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* SHYAM V16 CREATIVE PARTNERS END */
+
+/* SHYAM V16.1 LOGO START */
+
+#creativePartners .partner-live {
+    width: 65%;
+    box-sizing: border-box;
+    padding: 18px 12px;
+}
+
+#creativePartners .partner-live-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 120px;
+    height: 120px;
+
+    margin: 0 auto 12px;
+
+    border-radius: 50%;
+    background: #fff;
+
+    box-shadow:
+        0 0 0 2px #d4aa62,
+        0 0 20px #d4aa6240;
+
+    overflow: hidden;
+}
+
+#creativePartners .partner-live-logo img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+#creativePartners .partner-live h3 {
+    margin: 10px 0 5px;
+    color: #ffe1a0;
+}
+
+#creativePartners .partner-live p {
+    color: #d2b17b;
+}
+
+/* SHYAM V16.1 LOGO END */
+
+/* SHYAM V17 HIGHLIGHTS START */
+
+#mahotsavHighlights {
+    position: relative;
+    overflow: hidden;
+    padding: 35px 14px 30px;
+
+    background:
+        radial-gradient(
+            ellipse at top,
+            #a7753530,
+            transparent 65%
+        ),
+        linear-gradient(
+            180deg,
+            #170e08,
+            #302013,
+            #170e08
+        );
+
+    color: #ffe1a0;
+    text-align: center;
+}
+
+#mahotsavHighlights .highlight-heading {
+    margin-bottom: 24px;
+}
+
+#mahotsavHighlights .highlight-ornament {
+    display: block;
+    font-size: 22px;
+    color: #e5bc74;
+    text-shadow: 0 0 12px #c99742;
+}
+
+#mahotsavHighlights h2 {
+    margin: 10px 0;
+    font-family: Georgia, serif;
+    font-size: clamp(24px,6vw,30px);
+    color: #ffe1a0;
+}
+
+#mahotsavHighlights .highlight-heading p {
+    margin: 0;
+    font-size: 12px;
+    color: #d4b17a;
+}
+
+.highlight-divider {
+    height: 1px;
+    width: 65%;
+    margin: 18px auto 0;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #d5a85e,
+        transparent
+    );
+}
+
+.highlight-slider {
+    display: flex;
+    gap: 14px;
+
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+
+    padding: 8px 3px 14px;
+    scrollbar-width: none;
+}
+
+.highlight-slider::-webkit-scrollbar {
+    display: none;
+}
+
+.highlight-card {
+    flex: 0 0 88%;
+    min-width: 0;
+    scroll-snap-align: center;
+
+    border: 1px solid #b98d4e;
+    border-radius: 12px;
+
+    background: #120c08;
+    overflow: hidden;
+    box-shadow: 0 5px 20px #0005;
+}
+
+.highlight-video {
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    background: #080604;
+}
+
+#mahotsavHighlights video {
+    position: static !important;
+    display: block !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    object-fit: contain;
+    background: #080604;
+
+    border-radius: 0;
+    transform: none;
+    animation: none;
+}
+
+.highlight-instagram {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+    padding: 14px 5px;
+
+    color: #ffe1a0;
+    font-size: 12px;
+    text-decoration: none;
+
+    border-top: 1px solid #a77b3e66;
+
+    background: linear-gradient(
+        135deg,
+        #392619,
+        #1a1009
+    );
+}
+
+.highlight-navigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 18px;
+    margin-top: 12px;
+}
+
+#mahotsavHighlights .highlight-navigation button {
+    position: static !important;
+    transform: none !important;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 32px;
+    height: 32px;
+    padding: 0;
+
+    border: 1px solid #a67b40;
+    border-radius: 50%;
+
+    background: #362419;
+    color: #ffe1a0;
+    cursor: pointer;
+}
+
+.highlight-navigation button:disabled {
+    opacity: .35;
+    cursor: default;
+}
+
+#highlightCount {
+    color: #e2bd7c;
+    font-size: 12px;
+}
+
+.highlight-hint {
+    font-size: 11px;
+    color: #c9a873;
+    margin-top: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .highlight-slider {
+        scroll-behavior: auto;
+    }
+}
+
+/* SHYAM V17 HIGHLIGHTS END */
+
+/* SHYAM V17.2 START */
+
+#mahotsavHighlights .highlight-card:first-child .highlight-video {
+    position: relative !important;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 720 / 1280 !important;
+    overflow: hidden !important;
+    background: #080604 !important;
+}
+
+#mahotsavHighlights .highlight-card:first-child video {
+    position: absolute !important;
+    inset: 0 !important;
+    display: block !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    max-width: none !important;
+    max-height: none !important;
+
+    object-fit: contain !important;
+    object-position: center !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    transform: none !important;
+    clip-path: none !important;
+    animation: none !important;
+}
+
+#mahotsavHighlights .highlight-slider {
+    align-items: flex-start;
+}
+
+/* SHYAM V17.2 END */
+
+
+
+/* AV CREDIT START */
+
+#avDeveloperCredit {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: 480px;
+    box-sizing: border-box;
+    margin: 0 auto !important;
+    padding: 12px 8px 16px !important;
+
+    background: #1c120b !important;
+    color: #e6c78b !important;
+
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: 12px !important;
+    font-weight: 400;
+    line-height: 1.5;
+
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+#avDeveloperCredit a {
+    color: inherit !important;
+    font: inherit;
+    text-decoration: none !important;
+    white-space: nowrap;
+}
+
+/* AV CREDIT END */
+
+/* SHYAM MUSIC START */
+
+#shyamMusicToggle {
+    position: absolute !important;
+    top: 14px !important;
+    left: 14px !important;
+    right: auto !important;
+    bottom: auto !important;
+
+    width: 32px !important;
+    height: 32px !important;
+    padding: 7px !important;
+
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(224,185,110,.65);
+    border-radius: 50%;
+
+    background: rgba(35,22,10,.8);
+    color: #f1d18e;
+
+    cursor: pointer;
+    z-index: 9999 !important;
+
+    box-shadow: 0 0 12px rgba(218,174,85,.18);
+    backdrop-filter: blur(5px);
+}
+
+#shyamMusicToggle svg {
+    width: 16px;
+    height: 16px;
+    pointer-events: none;
+}
+
+#shyamMusicToggle.is-playing {
+    animation: shyamMusicGlow 2.5s ease-in-out infinite;
+}
+
+@keyframes shyamMusicGlow {
+    0%,100% {
+        box-shadow: 0 0 5px rgba(218,174,85,.2);
+    }
+    50% {
+        box-shadow: 0 0 14px rgba(218,174,85,.5);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #shyamMusicToggle {
+        animation: none !important;
+    }
+}
+
+/* SHYAM MUSIC END */
+
+/* SHYAM V19.1 START */
+
+#opening #shyamMusicToggle {
+    position: absolute !important;
+    top: 14px !important;
+    right: 14px !important;
+    left: auto !important;
+    bottom: auto !important;
+    z-index: 9999 !important;
+}
+
+#opening #skip,
+#opening #replay {
+    position: absolute !important;
+    top: 14px !important;
+    left: 14px !important;
+    right: auto !important;
+    bottom: auto !important;
+    z-index: 9998 !important;
+}
+
+/* SHYAM V19.1 END */
