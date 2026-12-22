@@ -49,18 +49,7 @@ const scenes = [
             <div class="date-number"><a class="event-action-link" href="${shyamEventCalendarHref}" target="_blank" rel="noopener noreferrer">02</a></div>
             <div class="month"><a class="event-action-link" href="${shyamEventCalendarHref}" target="_blank" rel="noopener noreferrer">JANUARY 2027</a></div>
             <div><a class="event-action-link" href="${shyamEventCalendarHref}" target="_blank" rel="noopener noreferrer">7:31 PM onwards</a></div>
-            <div class="venue"><a class="event-action-link" href="${shyamEventMapHref}" target="_blank" rel="noopener noreferrer">SS Convention</a></div>
-            <div class="aayojak-art" role="img" aria-label="Aayojak: Shyam Ke Bawre"></div>
-        `
-    },
-    {
-        type: "nishan",
-        duration: 8500,
-        text: `
-            <strong>&#2405; &#2344;&#2367;&#2358;&#2366;&#2344; &#2351;&#2366;&#2340;&#2381;&#2352;&#2366; &#2405;</strong>
-            <div><a class="event-action-link" href="${shyamEventCalendarHref}" target="_blank" rel="noopener noreferrer">02 January 2027</a></div>
-            <div><a class="event-action-link" href="${shyamEventCalendarHref}" target="_blank" rel="noopener noreferrer">7:31 PM onwards</a></div>
-            <div><a class="event-action-link" href="${shyamEventMapHref}" target="_blank" rel="noopener noreferrer">SS Convention</a></div>
+            <div class="venue"><a class="event-action-link" href="${shyamEventMapHref}" target="_blank" rel="noopener noreferrer">SS Convention, Shamshabad</a></div>
             <div class="aayojak-art" role="img" aria-label="Aayojak: Shyam Ke Bawre"></div>
         `
     },
