@@ -1894,35 +1894,88 @@ html {
     margin: 0 auto 22px;
     background: linear-gradient(90deg,transparent,#d7ad62,transparent);
 }
-/* SHYAM STATIC ARTISTS START */
 #artistSection #artists {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-    overflow: visible;
-    scroll-snap-type: none;
-    align-items: start;
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding: 1px;
+    align-items: stretch;
 }
+#artistSection #artists::-webkit-scrollbar { display: none; }
 #artistSection #artists figure {
-    margin: 0;
+    flex: 0 0 100%;
     min-width: 0;
+    scroll-snap-align: start;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    margin: 0;
+    padding: 14px 12px 18px;
+    border: 1px solid #c49a50;
+    border-radius: 8px;
+    background: radial-gradient(ellipse at 50% 30%,#63421e,#33200f 57%,#190f08);
+    box-shadow: inset 0 0 25px #c28c2818;
+}
+#artistSection #artists figure::before {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border: 1px solid #b98d494f;
+    border-radius: 5px;
+    pointer-events: none;
 }
 #artistSection #artists img {
     display: block;
     width: 100%;
-    aspect-ratio: 1;
-    height: auto;
+    height: clamp(220px, 72vw, 310px);
+    max-height: 310px;
+    aspect-ratio: auto;
     object-fit: contain;
     object-position: center bottom;
 }
 #artistSection #artists figcaption {
-    padding: 8px 0;
-    color: #ffe0a0;
-    font-size: clamp(14px, 4.2vw, 17px);
-    line-height: 1.4;
+    position: relative;
+    width: 100%;
+    margin-top: 12px;
+    padding: 12px 0 0;
+    border-top: 1px solid #bd914b80;
+    font: 600 clamp(19px, 5.7vw, 25px)/1.25 Georgia,serif;
+    color: #ffe3a4;
     overflow-wrap: anywhere;
 }
-/* SHYAM STATIC ARTISTS END */
+#artistSection .artist-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 17px;
+    margin: 18px auto 0;
+}
+#artistSection .artist-navigation button {
+    position: static;
+    transform: none;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid #c49a50;
+    color: #ffe3a4;
+    background: #24160d;
+    font: 24px/1 Georgia,serif;
+    cursor: pointer;
+}
+#artistSection .artist-navigation button:disabled { opacity: .35; cursor: default; }
+#artistSection [data-artist-count] { font: 13px Arial,sans-serif; color: #e4c895; }
+#artistSection .artist-hint { font-size: 12px; color: #d8b77c; margin: 10px 0 0; }
+#artistSection button:focus-visible,
+#artistSection #artists:focus-visible {
+    outline: 2px solid #ffdfa1;
+    outline-offset: 3px;
+}
 /* SHYAM ARTISTS AND BRAND END */
 
 /* SHYAM MAHARAJ PORTRAIT START */
